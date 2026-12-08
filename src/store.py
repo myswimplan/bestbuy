@@ -25,3 +25,9 @@ class Store:
             if product.is_active:
                 all_products.append(product)
         return all_products
+
+    def order(self, shopping_list) -> float:
+        total = 0.0
+        for product, quantity in shopping_list:
+            total += product.buy(quantity)
+        return total
